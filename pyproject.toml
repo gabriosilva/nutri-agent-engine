@@ -1,0 +1,7 @@
+[project]
+name = "nutri-agent-engine"
+version = "0.1.0"
+description = "WhatsApp-first multi-agent nutrition assistant backend built with FastAPI, LangGraph, pgvector RAG, and PuLP linear programming."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []

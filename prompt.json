@@ -1,0 +1,98 @@
+{
+  "name": "record_consumption",
+  "description": "Parse a text meal description to a JSON object. Process text messages that describe a meal. Parse the content as UTF-8. Use latin letters like ã, á, ç, etc. Calls it with complete data, like carbs, protein and fat. Fill title, description and names in Brazilian Portuguese.",
+  "strict": true,
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "meal": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The title of the meal (e.g., 'Breakfast')."
+          },
+          "description": {
+            "type": "string",
+            "description": "The description of the meal (e.g., 'A bowl of cereal')."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "emoji": {
+                  "type": "string",
+                  "description": "The emoji associated with the food item encoded as UTF-8. If not provided, must be inferred from the item name. E.g. 🌾 for rice, 🍞 for bread, etc. Must be only the emoji, without any text or other character than it."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name of the food item."
+                },
+                "quantity": {
+                  "type": "number",
+                  "description": "The quantity of the food item."
+                },
+                "unit": {
+                  "type": "string",
+                  "description": "The unit of measurement for the quantity of the food item. Must be one of 'grams', 'milliliters', 'units', 'slices', 'cups', 'tablespoons', 'teaspoons', 'ounces', 'pounds'."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "The category of the food item. Must be one of 'protein', 'vegetable', 'fruit', 'dairy', 'grain', 'fat', 'drink', 'water', 'sweet', 'other'."
+                },
+                "calories": {
+                  "type": "number",
+                  "description": "The estimated number of calories in the food item."
+                },
+                "macronutrients": {
+                  "type": "object",
+                  "properties": {
+                    "proteins": {
+                      "type": "number",
+                      "description": "The estimated number of grams of protein in the food item. If not provided, must be estimated."
+                    },
+                    "carbs": {
+                      "type": "number",
+                      "description": "The estimated number of grams of carbohydrates in the food item. If not provided, must be estimated."
+                    },
+                    "fats": {
+                      "type": "number",
+                      "description": "The estimated number of grams of fat in the food item. If not provided, must be estimated."
+                    }
+                  },
+                  "required": [
+                    "proteins",
+                    "carbs",
+                    "fats"
+                  ]
+                }
+              },
+              "required": [
+                "emoji",
+                "name",
+                "quantity",
+                "unit",
+                "type",
+                "calories",
+                "macronutrients"
+              ]
+            }
+          },
+          "score": {
+            "type": "number",
+            "description": "The score of the meal based on its nutritional value from 0 to 100."
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "items"
+        ]
+      }
+    },
+    "required": [
+      "meal"
+    ]
+  }
+}
